@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ./*.zip -d proj
+      - run: unzip -o TeskilatClient.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +14,8 @@ jobs:
         with:
           gradle-version: 8.5
       - run: gradle build --no-daemon
-        working-directory: proj
+        working-directory: TeskilatClient
       - uses: actions/upload-artifact@v4
         with:
-          name: experimentalclient-jar
-          path: proj/build/libs/*.jar
+          name: teskilat-client-jar
+          path: TeskilatClient/build/libs/*.jar
